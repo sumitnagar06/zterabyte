@@ -15,9 +15,9 @@ import Testimonials from "@/components/home/Testimonials";
 import HomeCTA from "@/components/home/HomeCTA";
 
 const homeTitle =
-  "ZTERABYTE - Web Development, Web Hosting & Digital Marketing";
+  "Website Development and Digital Marketing Company in Rajasthan | ZTERABYTE";
 const homeDescription =
-  "Build your online presence with ZTERABYTE. Domain, Web Hosting, Website Development, Email Hosting, Digital Marketing and more.";
+  "Looking for website development and digital marketing company in Kota, Rajasthan? Zterabyte offers web design, software development, SEO, digital marketing and eCommerce solutions for businesses.";
 const socialImage = "https://www.zterabyte.com/images/zterabyte.jpg";
 
 export const metadata: Metadata = {

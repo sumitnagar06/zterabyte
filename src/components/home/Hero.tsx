@@ -27,16 +27,15 @@ export default function Hero() {
           </div>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-
-            Powering Your Business with
+            Build Your Digital Future with
             <span className="block text-[#38a9f5]">
-              Smart Digital Solutions
+             ZTERABYTE
             </span>
 
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
-            Domains, Reliable Hosting, Professional Business Email,
+            Domain, Reliable Web Hosting, Professional Business Email,
             Websites, Mobile Applications, Creative Design and Digital
             Marketing - everything your business needs to grow online.
           </p>
