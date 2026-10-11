@@ -76,6 +76,12 @@ export default function PlanEnquiryModal({
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen || !submitted) return;
+    const closeTimer = window.setTimeout(() => setIsOpen(false), 10_000);
+    return () => window.clearTimeout(closeTimer);
+  }, [isOpen, submitted]);
+
   /* --------------------------------
      Default enquiry message
   -------------------------------- */
