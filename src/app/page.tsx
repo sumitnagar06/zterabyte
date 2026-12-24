@@ -15,9 +15,9 @@ import Testimonials from "@/components/home/Testimonials";
 import HomeCTA from "@/components/home/HomeCTA";
 
 const homeTitle =
-  "Website Development and Digital Marketing Company in Rajasthan | ZTERABYTE";
+  "Best Website Development and Digital Marketing Company in Kota | ZTERABYTE";
 const homeDescription =
-  "Looking for website development and digital marketing company in Kota, Rajasthan? Zterabyte offers web design, software development, SEO, digital marketing and eCommerce solutions for businesses.";
+  "Looking for website development and digital marketing company in Kota, Rajasthan? Zterabyte offers web design, software development, SEO, digital marketing and eCommerce solutions for businesses. Wesbite development company near me, web development company in Kota, website designing company in Kota, software development company in Kota, digital marketing company in Kota, SEO services in Kota, eCommerce solutions in Kota.";
 const socialImage = "https://www.zterabyte.com/images/zterabyte.jpg";
 
 export const metadata: Metadata = {
