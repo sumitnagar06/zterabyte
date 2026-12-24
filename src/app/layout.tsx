@@ -56,7 +56,6 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import NavigationProgress from "@/components/layout/NavigationProgress";
 import WhatsAppChat from "@/components/common/WhatsAppChat";
-import TawkChat from "@/components/TawkChat/TawkChat";
 
 import "./globals.css";
 
@@ -154,7 +153,6 @@ export default function RootLayout({
 
         {/* WhatsApp */}
         <WhatsAppChat />
-        <TawkChat />
       </body>
     </html>
   );
