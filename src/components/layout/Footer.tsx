@@ -239,7 +239,7 @@ export default function Footer() {
             <Link href="/" className="inline-block">
               <div className="relative h-[50px] w-[180px]">
                 <Image
-                  src="/images/logo.png"
+                  src="/images/zterabyte.png"
                   alt="Zterabyte"
                   fill
                   sizes="180px"

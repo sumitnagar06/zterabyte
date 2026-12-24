@@ -50,7 +50,7 @@ export default function Header() {
         <Link href="/" className="shrink-0">
           <div className="relative h-[38px] w-[140px] xl:h-[62px] xl:w-[170px]">
             <Image
-              src="/images/logo.png"
+              src="/images/zterabyte.png"
               alt="Zterabyte"
               fill
               priority
