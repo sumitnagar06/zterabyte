@@ -21,7 +21,7 @@ const plans = [
     description:
       "Perfect for personal websites and small projects.",
     price: "₹1000",
-    salePrice: "₹799",
+    salePrice: "₹800",
     saleActive: true,
     period: "/Year",
     popular: false,
@@ -55,7 +55,9 @@ const plans = [
           "Includes 1 MySQL database for your website or web application.",
       },
       {
-        name: "Control Panel",
+        name: "Plesk Panel",
+        tooltip:
+          "Manage your hosting account and websites with our intuitive plesk panel.",
       },
       {
         name: "24/7 Support",
@@ -70,30 +72,30 @@ const plans = [
     description:
       "A powerful choice for growing business websites.",
     price: "₹1200",
-    salePrice: "₹999",
+    salePrice: "₹1000",
     saleActive: true,
     period: "/Year",
     popular: true,
     features: [
       {
-        name: "5 Websites",
+        name: "1 Websites",
         tooltip:
           "Host up to 5 websites under the same hosting account.",
       },
       {
-        name: "25 GB NVMe Storage",
+        name: "2 GB NVMe Storage",
         tooltip:
-          "Get 25 GB of fast NVMe storage for website files, images, databases and other hosting data.",
+          "Get 2 GB of fast NVMe storage for website files, images, databases and other hosting data.",
       },
       {
-        name: "Unmetered Bandwidth",
+        name: "100 GB Bandwidth",
         tooltip:
-          "Bandwidth is not limited to a fixed monthly amount under normal usage conditions and remains subject to fair-use and service policies.",
+          "Your website can transfer up to 100 GB of data during the billing period.",
       },
       {
-        name: "25 Email Accounts",
+        name: "10 Email Accounts",
         tooltip:
-          "Create up to 25 professional email accounts using your domain names.",
+          "Create up to 10 professional email accounts using your domain names.",
       },
       {
         name: "Free SSL Certificate",
@@ -101,17 +103,14 @@ const plans = [
           "Helps secure your website with HTTPS encryption and protects data exchanged between your website and visitors.",
       },
       {
-        name: "10 MySQL Databases",
+        name: "2 MySQL Databases",
         tooltip:
-          "Create up to 10 MySQL databases for your websites and applications.",
+          "Create up to 2 MySQL databases for your websites and applications.",
       },
       {
-        name: "Control Panel",
-      },
-      {
-        name: "Website Backup",
+        name: "Plesk Panel",
         tooltip:
-          "Helps keep a backup copy of your website data for recovery when required.",
+          "Manage your hosting account and websites with our intuitive plesk panel.",
       },
       {
         name: "24/7 Support",
@@ -126,30 +125,30 @@ const plans = [
     description:
       "More resources for established websites and businesses.",
     price: "₹2000",
-    salePrice: "₹1,599",
+    salePrice: "₹1800",
     saleActive: true,
     period: "/Year",
     popular: false,
     features: [
       {
-        name: "10 Websites",
+        name: "1 Websites",
         tooltip:
-          "Host up to 10 websites under the same hosting account.",
+          "Host up to 1 websites under the same hosting account.",
       },
       {
-        name: "50 GB NVMe Storage",
+        name: "5 GB NVMe Storage",
         tooltip:
-          "Get 50 GB of fast NVMe storage for website files, images, databases and other hosting data.",
+          "Get 5 GB of fast NVMe storage for website files, images, databases and other hosting data.",
       },
       {
-        name: "Unmetered Bandwidth",
+        name: "100 GB Bandwidth",
         tooltip:
-          "Bandwidth is not limited to a fixed monthly amount under normal usage conditions and remains subject to fair-use and service policies.",
+          "Your website can transfer up to 100 GB of data during the billing period.",
       },
       {
-        name: "50 Email Accounts",
+        name: "20 Email Accounts",
         tooltip:
-          "Create up to 50 professional email accounts using your domain names.",
+          "Create up to 20 professional email accounts using your domain names.",
       },
       {
         name: "Free SSL Certificate",
@@ -157,22 +156,14 @@ const plans = [
           "Helps secure your website with HTTPS encryption and protects data exchanged between your website and visitors.",
       },
       {
-        name: "Unlimited Databases",
+        name: "10 Databases",
         tooltip:
           "Create multiple databases for your websites and applications according to available hosting resources and service policies.",
       },
       {
-        name: "Control Panel",
-      },
-      {
-        name: "Website Backup",
+        name: "Plesk Panel",
         tooltip:
-          "Helps keep a backup copy of your website data for recovery when required.",
-      },
-      {
-        name: "Malware Protection",
-        tooltip:
-          "Helps detect and protect your hosting environment from malicious files and common security threats.",
+          "Manage your hosting account and websites with our intuitive plesk panel.",
       },
       {
         name: "24/7 Support",
@@ -216,6 +207,14 @@ export default function LimitedHostingPlans() {
             const finalPrice = plan.saleActive
               ? plan.salePrice
               : plan.price;
+            const discountPercentage = plan.saleActive
+              ? Math.round(
+                  ((Number(plan.price.replace(/[^\d]/g, "")) -
+                    Number(plan.salePrice.replace(/[^\d]/g, ""))) /
+                    Number(plan.price.replace(/[^\d]/g, ""))) *
+                    100
+                )
+              : 0;
 
             return (
               <div
@@ -248,7 +247,7 @@ export default function LimitedHostingPlans() {
                 <div className="mt-5 h-6">
                   {plan.saleActive && (
                     <span className="inline-flex rounded-full bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-red-600">
-                      Sale
+                      Sale · {discountPercentage}% Off
                     </span>
                   )}
                 </div>

@@ -25,11 +25,11 @@ const plans = {
     {
       name: "Business",
       description: "Ideal for businesses that need more websites, resources and professional hosting.",
-      price: "₹399",
-      salePrice: "₹359",
+      price: "₹4000",
+      salePrice: "₹3200",
       saleActive: true,
-      period: "/month",
-      billing: "Monthly",
+      period: "/year",
+      billing: "Yearly",
       popular: false,
       features: [
         {
@@ -72,11 +72,11 @@ const plans = {
     {
       name: "Professional",
       description: "A powerful hosting solution for growing businesses and high-traffic websites.",
-      price: "₹599",
-      salePrice: "₹499",
+      price: "₹8800",
+      salePrice: "₹7000",
       saleActive: true,
-      period: "/month",
-      billing: "Monthly",
+      period: "/year",
+      billing: "Yearly",
       popular: true,
       features: [
         {
@@ -120,11 +120,11 @@ const plans = {
       name: "Enterprise",
       description:
         "Designed for established businesses requiring maximum resources and support.",
-      price: "₹899",
-      salePrice: "₹799",
+      price: "₹10600",
+      salePrice: "₹8500",
       saleActive: true,
-      period: "/month",
-      billing: "Monthly",
+      period: "/year",
+      billing: "Yearly",
       popular: false,
       features: [
         {
@@ -170,11 +170,11 @@ const plans = {
       name: "Business",
       description:
         "Ideal for businesses that need more websites, resources and professional hosting.",
-      price: "₹299",
-      salePrice: "₹269",
+      price: "₹3400",
+      salePrice: "₹2720",
       saleActive: true,
-      period: "/month",
-      billing: "Monthly",
+      period: "/year",
+      billing: "Yearly",
       popular: false,
       features: [
         {
@@ -217,11 +217,11 @@ const plans = {
     {
       name: "Professional",
       description: "A powerful hosting solution for growing businesses and high-traffic websites.",
-      price: "₹499",
-      salePrice: "₹399",
+      price: "₹8500",
+      salePrice: "₹6800",
       saleActive: true,
-      period: "/month",
-      billing: "Monthly",
+      period: "/year",
+      billing: "Yearly",
       popular: true,
       features: [
         {
@@ -264,11 +264,11 @@ const plans = {
     {
       name: "Enterprise",
       description: "Designed for established businesses requiring maximum resources and support.",
-      price: "₹799",
-      salePrice: "₹699",
+      price: "₹10300",
+      salePrice: "₹8200",
       saleActive: true,
-      period: "/month",
-      billing: "Monthly",
+      period: "/year",
+      billing: "Yearly",
       popular: false,
       features: [
         {
@@ -325,11 +325,11 @@ export default function UnlimitedHostingPlans() {
         {/* Section Heading */}
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex rounded-full bg-[#eaf6ff] px-4 py-2 text-sm font-semibold text-[#006cb5]">
-            Unlimited Shared Hosting
+            Linux Shared Hosting
           </span>
 
           <h1 className="mt-5 text-3xl font-bold tracking-tight text-[#071827] sm:text-4xl lg:text-5xl">
-            Unlimited Hosting for
+            Linux Shared Hosting for
             <span className="block text-[#006cb5]">
               Growing Businesses
             </span>
@@ -415,6 +415,14 @@ export default function UnlimitedHostingPlans() {
             const finalPrice = plan.saleActive
               ? plan.salePrice
               : plan.price;
+            const discountPercentage = plan.saleActive
+              ? Math.round(
+                  ((Number(plan.price.replace(/[^\d]/g, "")) -
+                    Number(plan.salePrice.replace(/[^\d]/g, ""))) /
+                    Number(plan.price.replace(/[^\d]/g, ""))) *
+                    100
+                )
+              : 0;
 
             return (
               <div
@@ -447,7 +455,7 @@ export default function UnlimitedHostingPlans() {
                 <div className="mt-5 h-6">
                   {plan.saleActive && (
                     <span className="inline-flex rounded-full bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-red-600">
-                      Sale
+                      Sale · {discountPercentage}% Off
                     </span>
                   )}
                 </div>
@@ -482,7 +490,7 @@ export default function UnlimitedHostingPlans() {
 
                 {/* Enquiry Button */}
                 <PlanEnquiryModal
-                  service={`Unlimited Shared Hosting - ${
+                  service={`Linux Shared Hosting - ${
                     region === "india" ? "India" : "US"
                   }`}
                   plan={plan.name}

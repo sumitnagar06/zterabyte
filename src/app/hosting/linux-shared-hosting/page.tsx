@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import UnlimitedHostingHero from "@/components/hosting/UnlimitedHostingHero";
 import UnlimitedHostingPlans from "@/components/hosting/UnlimitedHostingPlans";
-import StatsCounter from "@/components/common/StatsCounter";
+import UnlimitedHostingWhyChoose from "@/components/hosting/UnlimitedHostingWhyChoose";
+//import StatsCounter from "@/components/common/StatsCounter";
 import FAQ from "@/components/common/FAQ";
 import { hostingFAQ } from "@/components/common/hostingFAQ";
 
 export const metadata: Metadata = {
-  title: "Unlimited Web Hosting Services in Kota | Fast & Reliable Hosting - ZTERABYTE",
+  alternates: { canonical: '/hosting/linux-shared-hosting' },
+  title: "Linux Shared Hosting Services in Kota | Fast & Reliable Hosting - ZTERABYTE",
   description:
-    "Get reliable Unlimited web hosting services with fast performance, SSL, business email and flexible hosting plans for your website from ZTERABYTE.",
+    "Get reliable Linux shared hosting with fast performance, SSL, business email and flexible hosting plans for your website from ZTERABYTE.",
 };
 
 const unlimitedHostingStats = [
@@ -45,19 +47,22 @@ export default function UnlimitedHostingPage() {
       {/* Hero */}
       <UnlimitedHostingHero />
 
-      {/* Unlimited Hosting Plans */}
+      {/* Linux Shared Hosting Plans */}
       <UnlimitedHostingPlans />
 
+      {/* Linux Shared Hosting Features */}
+      <UnlimitedHostingWhyChoose />
+
       {/* Hosting Statistics */}
-      <StatsCounter
+      {/* <StatsCounter
         items={unlimitedHostingStats}
         dark
-      />
+      /> */}
 
       {/* FAQ */}
       <FAQ
-        title="Unlimited Shared Hosting FAQs"
-        description="Find answers to common questions about our unlimited shared hosting service."
+        title="Linux Shared Hosting FAQs"
+        description="Find answers to common questions about our Linux shared hosting service."
         items={hostingFAQ}
       />
 

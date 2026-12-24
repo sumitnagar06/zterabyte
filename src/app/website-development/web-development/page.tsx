@@ -5,6 +5,8 @@ import {
   FiCode,
   FiMonitor,
 } from "react-icons/fi";
+import WebDevelopmentCapabilities from "@/components/website/WebDevelopmentCapabilities";
+import WebsiteProjectEnquiryModal from "@/components/website/WebsiteProjectEnquiryModal";
 
 const features = [
   "Professional business websites",
@@ -14,6 +16,10 @@ const features = [
   "SEO-friendly structure",
   "Easy future expansion",
 ];
+
+export const metadata = {
+  alternates: { canonical: '/website-development/web-development' },
+};
 
 export default function WebDevelopmentPage() {
   return (
@@ -159,6 +165,8 @@ export default function WebDevelopmentPage() {
 
       </section>
 
+      <WebDevelopmentCapabilities />
+
       {/* CTA */}
       <section className="bg-white py-16">
 
@@ -175,13 +183,7 @@ export default function WebDevelopmentPage() {
               choose the right solution.
             </p>
 
-            <Link
-              href="/contact"
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#006cb5] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#0086dc]"
-            >
-              Get Started
-              <FiArrowRight />
-            </Link>
+            <WebsiteProjectEnquiryModal />
 
           </div>
 

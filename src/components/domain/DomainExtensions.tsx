@@ -54,63 +54,39 @@ const extensions = [
 const pricing = [
   {
     extension: ".com",
-    register: "₹1,299",
-    renew: "₹1,299",
-    transfer: "₹1,299",
+    register: "₹1,499",
+    renew: "₹1,499",
+    transfer: "₹1,499",
   },
   {
     extension: ".in",
-    register: "₹699",
-    renew: "₹699",
-    transfer: "₹699",
+    register: "₹849",
+    renew: "₹849",
+    transfer: "₹849",
   },
   {
     extension: ".net",
-    register: "₹999",
-    renew: "₹999",
-    transfer: "₹999",
+    register: "₹1800",
+    renew: "₹1800",
+    transfer: "₹1800",
   },
   {
     extension: ".org",
-    register: "₹899",
-    renew: "₹899",
-    transfer: "₹899",
+    register: "₹1800",
+    renew: "₹1800",
+    transfer: "₹1800",
   },
   {
     extension: ".co.in",
-    register: "₹499",
-    renew: "₹499",
-    transfer: "₹499",
-  },
-  {
-    extension: ".biz",
-    register: "₹799",
-    renew: "₹799",
-    transfer: "₹799",
+    register: "₹750",
+    renew: "₹750",
+    transfer: "₹750",
   },
   {
     extension: ".info",
-    register: "₹699",
-    renew: "₹699",
-    transfer: "₹699",
-  },
-  {
-    extension: ".online",
-    register: "₹899",
-    renew: "₹899",
-    transfer: "₹899",
-  },
-  {
-    extension: ".store",
-    register: "₹999",
-    renew: "₹999",
-    transfer: "₹999",
-  },
-  {
-    extension: ".tech",
-    register: "₹999",
-    renew: "₹999",
-    transfer: "₹999",
+    register: "₹3000",
+    renew: "₹3000",
+    transfer: "₹3000",
   },
 ];
 
@@ -462,16 +438,18 @@ export default function DomainExtensions() {
 
                   </tbody>
 
-                </table>
+                </table>                
 
               </div>
-
+              
 
               {/* =====================================================
                   MOBILE/TABLET INFORMATION
               ====================================================== */}
 
-              <div className="border-t border-slate-100 bg-[#f8fbfd] px-5 py-3 text-center text-xs text-slate-500 lg:hidden">
+              <div className="border-t border-slate-100 bg-[#f8fbfd] px-5 py-3 text-left text-xs text-slate-500">
+              <span className="font-bold"> Note:</span><br/>
+                All prices are inclusive of 18% GST.<br/>
                 Registration, renewal and transfer prices are shown for each domain extension.
               </div>
 

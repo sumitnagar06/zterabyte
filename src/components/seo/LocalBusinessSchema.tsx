@@ -9,9 +9,9 @@ export default function LocalBusinessSchema() {
 
     url: "https://www.zterabyte.com",
 
-    logo: "https://www.zterabyte.com/logo.png",
+    logo: "https://www.zterabyte.com/images/zterabyte.png",
 
-    image: "https://www.zterabyte.com/logo.png",
+    image: "https://www.zterabyte.com/images/zterabyte.png",
 
     description:
       "ZTERABYTE provides domain registration, web hosting, email hosting, website development, eCommerce development, design and digital marketing services.",

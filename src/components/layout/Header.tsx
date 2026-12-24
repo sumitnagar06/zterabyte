@@ -15,14 +15,13 @@ export default function Header() {
       <div className="hidden bg-[#071827] text-white lg:block">
         <div className="mx-auto flex w-full max-w-600 items-center gap-20 px-5 py-3 lg:px-6 text-sm">
 
-          <div className="flex items-center gap-20">
-
+          <div className="flex items-center gap-10">
             <a
               href="tel:+919119220608"
               className="flex items-center gap-2 whitespace-nowrap transition hover:text-[#6fc2f5]"
             >
               <FiPhone />
-              +91 91192 20608
+              +91-911-922-0608
             </a>
 
             <a
@@ -46,13 +45,12 @@ export default function Header() {
       {/* =========================
           MAIN HEADER
       ========================== */}
-      <div className="mx-auto flex w-full max-w-360 items-center gap-4 px-5 py-1 lg:px-6">
-
+      <div className="mx-auto flex w-full max-w-360 items-center gap-4 overflow-x-clip px-5 py-1 lg:px-6"> 
         {/* Logo */}
         <Link href="/" className="shrink-0">
           <div className="relative h-[38px] w-[140px] xl:h-[62px] xl:w-[170px]">
             <Image
-              src="/images/logo.png"
+              src="/images/zterabyte.png"
               alt="Zterabyte"
               fill
               priority
@@ -71,13 +69,13 @@ export default function Header() {
         {/* Desktop Actions */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
 
-          <Link
+          {/* <Link
             href="/login"
             className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#006cb5] px-3 py-2 text-[13px] font-semibold text-[#006cb5] transition hover:bg-[#eaf6ff]"
           >
             <FiUser />
             Client Login
-          </Link>
+          </Link> */}
 
           <Link
             href="/contact"

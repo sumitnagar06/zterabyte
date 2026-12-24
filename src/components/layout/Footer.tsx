@@ -26,19 +26,23 @@ const services = [
   },
   {
     title: "Limited Shared Hosting",
-    href: "/hosting/limited",
+    href: "/hosting/limited-shared-hosting",
   },
   {
-     title: "Unlimited Shared Hosting",
-     href: "/hosting/unlimited",
+     title: "Linux Shared Hosting",
+     href: "/hosting/linux-shared-hosting",
+  },
+  {
+    title: "WordPress Hosting",
+    href: "/hosting/wordpress-hosting",
   },
   {
     title: "Business Email Hosting",
-    href: "/email-hosting/business",
+    href: "/email-hosting/business-email-hosting",
   },
   {
     title: "Enterprise Email Hosting",
-    href: "/email-hosting/enterprise",
+    href: "/email-hosting/enterprise-email-hosting",
   },
 ];
 
@@ -235,7 +239,7 @@ export default function Footer() {
             <Link href="/" className="inline-block">
               <div className="relative h-[50px] w-[180px]">
                 <Image
-                  src="/images/logo.png"
+                  src="/images/zterabyte.png"
                   alt="Zterabyte"
                   fill
                   sizes="180px"
@@ -244,10 +248,9 @@ export default function Footer() {
               </div>
             </Link>
 
-            <p className="mt-6 max-w-sm text-sm leading-7 text-slate-400">
-              Complete digital solutions for businesses — from domains,
-              hosting and professional email to website development,
-              creative design and digital marketing.
+            <p className="mt-1 max-w-sm text-sm leading-7 text-slate-400">
+              MSME Registered Enterprise<br/>
+              Udyam Registration No.: (UDYAM-RJ-24-0098420)
             </p>
 
             {/* Social Media */}
@@ -542,10 +545,17 @@ export default function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between lg:px-6">
 
           <p>
-            © {new Date().getFullYear()} Zterabyte. All rights reserved.
+            © {new Date().getFullYear()} ZTERABYTE. All Rights Reserved.
           </p>
 
           <div className="flex flex-wrap gap-5">
+
+            <Link
+              href="/refund-cancellation"
+              className="transition hover:text-white"
+            >
+              Refund & Cancellation
+            </Link>
 
             <Link
               href="/privacy-policy"
