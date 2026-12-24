@@ -236,7 +236,7 @@ export default function Footer() {
           <div>
 
             {/* Footer Logo */}
-            <Link href="/" className="inline-block">
+            <Link href="/" className="inline-block rounded-lg bg-white p-1 shadow-sm">
               <div className="relative h-[50px] w-[180px]">
                 <Image
                   src="/images/zterabyte.png"
