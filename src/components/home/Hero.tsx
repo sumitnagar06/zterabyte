@@ -1,169 +1,152 @@
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import {
   FiArrowRight,
   FiCheckCircle,
-  FiGlobe,
-  FiServer,
-  FiShield,
+  FiCode,
 } from "react-icons/fi";
 
+// Replace these image paths whenever you want to update the promotional banners.
+const defaultHeroImage = "/images/hero/professional-website-development.png";
+
+// Keep one object here for a single static banner, or add more objects for an auto-slider.
+const slides = [
+  {
+    eyebrow: "Web Solutions",
+    title: "Website Development",
+    headline: ["Build Your Website.", "Grow Your Business.", "Get More Customers."],
+    description:
+      "Get a professional, mobile-friendly and SEO-optimized website that helps your business attract more customers, build trust and grow online. From business websites to eCommerce stores, we deliver powerful digital solutions under one roof.",
+    tagline: "Build a website that works as hard as your business.",
+    icon: FiCode,
+    features: ["Custom Website Design & Development", "SEO-Friendly & Mobile Responsive", "Fast Loading & Secure Websites"],
+    href: "/website-development/web-development",
+    image: defaultHeroImage,
+  },
+];
+
 export default function Hero() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    if (slides.length < 2) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const slide = slides[activeSlide] ?? {
+    eyebrow: "Digital Solutions",
+    title: "ZTERABYTE",
+    headline: ["Build Your Digital Future.", "Grow Your Business.", "Online."],
+    description: "Everything your business needs to build, launch and grow online.",
+    features: ["Affordable Solutions", "Expert Development Support", "Complete Digital Services"],
+    href: "/services",
+    image: defaultHeroImage,
+  };
+
   return (
-    <section className="relative overflow-hidden bg-[#071827]">
+    <section className="relative overflow-hidden bg-white">
 
       {/* Background Glow */}
-      <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#006cb5]/20 blur-3xl" />
+      <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#006cb5]/10 blur-3xl" />
 
-      <div className="absolute -bottom-40 -left-40 h-[450px] w-[450px] rounded-full bg-[#006cb5]/10 blur-3xl" />
+      <div className="absolute -bottom-40 -left-40 h-[450px] w-[450px] rounded-full bg-[#006cb5]/5 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:px-6 lg:py-16">
+      <div className="relative mx-auto grid min-h-[980px] max-w-7xl items-stretch gap-12 px-5 py-20 sm:px-8 lg:min-h-[620px] lg:grid-cols-2 lg:px-6 lg:py-16">
 
         {/* Left Content */}
-        <div>
+        <div className="flex min-h-[520px] flex-col justify-center lg:min-h-[520px]" aria-live="polite">
 
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#006cb5]/40 bg-[#006cb5]/10 px-4 py-2 text-sm font-medium text-[#8ed1ff]">
-            <span className="h-2 w-2 rounded-full bg-[#4db5f5]" />
-            Complete Digital Solutions
-          </div>
+          {/* <p className="mb-5 text-base font-medium text-[#071827]">Everything Your Business Needs to Get Online.</p> */}
 
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Build Your Digital Future with
-            <span className="block text-[#38a9f5]">
-             ZTERABYTE
-            </span>
+          <h1 className="max-w-2xl text-4xl font-bold leading-[1.08] tracking-tight text-[#071827] sm:text-5xl lg:text-6xl">
+            {slide.headline[0]} {" "}
+            <span className="text-[#006cb5]">{slide.headline[1]}</span>{" "}
+            {slide.headline[2]}
 
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
-            Domain, Reliable Web Hosting, Professional Business Email,
-            Websites, Mobile Applications, Creative Design and Digital
-            Marketing - everything your business needs to grow online.
+          <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
+            {slide.description} Backed by hosting experts, your complete online presence stays managed under one roof.
           </p>
+
+          <ul className="mt-6 space-y-3 text-sm text-slate-700 sm:text-base">
+            {slide.features.map((feature) => (
+              <li key={feature} className="flex items-center gap-3">
+                <FiCheckCircle className="shrink-0 text-[#10b981]" />
+                <span className="border-b border-dashed border-slate-300 pb-0.5">{feature}</span>
+              </li>
+            ))}
+          </ul>
+
+          {/* <div className="mt-7 flex flex-wrap items-end gap-3">
+            <span className="text-sm font-semibold text-[#071827]">Starting from</span>
+            <span className="text-4xl font-bold leading-none text-[#006cb5]">₹69.00</span>
+            <span className="pb-1 text-base text-[#071827]">/mo</span>
+          </div> */}
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
 
             <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#006cb5] px-6 py-3.5 font-semibold text-white transition hover:bg-[#0082d8]"
+              href={slide.href}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#006cb5] px-7 py-3.5 font-semibold text-white transition hover:bg-[#0082d8]"
             >
               Get Started
               <FiArrowRight />
             </Link>
 
-            <Link
-              href="/services"
-              className="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/5 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10"
+            {/* <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-lg border border-[#006cb5]/25 bg-[#006cb5]/5 px-6 py-3.5 font-semibold text-[#006cb5] transition hover:bg-[#006cb5]/10"
             >
               Explore Services
-            </Link>
+            </Link> */}
 
           </div>
 
           {/* Trust Points */}
           <div className="mt-9 grid gap-3 sm:grid-cols-3">
 
-            <div className="flex items-center gap-2 text-sm text-slate-300">
-              <FiCheckCircle className="text-[#38a9f5]" />
-              Reliable Services
+            <div className="flex items-center gap-2 text-sm text-slate-600">
+              <FiCheckCircle className="text-[#10b981]" />
+              Affordable Price
             </div>
 
-            <div className="flex items-center gap-2 text-sm text-slate-300">
-              <FiCheckCircle className="text-[#38a9f5]" />
+            <div className="flex items-center gap-2 text-sm text-slate-600">
+              <FiCheckCircle className="text-[#10b981]" />
               Expert Support
             </div>
 
-            <div className="flex items-center gap-2 text-sm text-slate-300">
-              <FiCheckCircle className="text-[#38a9f5]" />
-              Business Focused
+            <div className="flex items-center gap-2 text-sm text-slate-600">
+              <FiCheckCircle className="text-[#10b981]" />
+              Complete Digital Solutions
             </div>
 
           </div>
 
         </div>
 
-        {/* Right Visual */}
-        <div className="relative">
-
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-5 shadow-2xl backdrop-blur-sm">
-
-            {/* Domain Search Card */}
-            <div className="rounded-2xl bg-white p-6 shadow-xl">
-
-              <div className="mb-5 flex items-center gap-3">
-
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eaf6ff] text-[#006cb5]">
-                  <FiGlobe className="text-xl" />
-                </div>
-
-                <div>
-                  <h3 className="font-bold text-[#071827]">
-                    Find Your Perfect Domain
-                  </h3>
-
-                  <p className="text-sm text-slate-500">
-                    Start your online journey today
-                  </p>
-                </div>
-
-              </div>
-
-              <div className="flex flex-col gap-3 sm:flex-row">
-
-                <input
-                  type="text"
-                  placeholder="Enter Your Business Name"
-                  disabled
-                  className="min-w-0 flex-1 rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-[#006cb5]"
-                />
-
-                <select disabled className="rounded-lg border border-slate-200 px-3 py-3 text-sm text-slate-600 outline-none">
-                  <option>.com</option>
-                </select>
-
-                {/* <button 
-                  type="button" */}
-                  <a href="#domain-search"
-                  className="rounded-lg bg-[#006cb5] px-5 py-3 font-semibold text-white transition hover:bg-[#004f86]"
-                >
-                  Search
-                  </a>
-                {/* </button> */}
-
-              </div>
-
-            </div>
-
-            {/* Service Cards */}
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-
-              <div className="rounded-2xl bg-white/10 p-5 backdrop-blur">
-                <FiServer className="mb-3 text-2xl text-[#38a9f5]" />
-
-                <h3 className="font-semibold text-white">
-                  Powerful Hosting
-                </h3>
-
-                <p className="mt-1 text-sm leading-6 text-slate-400">
-                  Fast and reliable hosting for your websites.
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-white/10 p-5 backdrop-blur">
-                <FiShield className="mb-3 text-2xl text-[#38a9f5]" />
-
-                <h3 className="font-semibold text-white">
-                  Business Email
-                </h3>
-
-                <p className="mt-1 text-sm leading-6 text-slate-400">
-                  Professional email solutions for your business.
-                </p>
-              </div>
-
-            </div>
-
+        {/* Service Slider */}
+        <div className="relative h-full" aria-label={`${slide.title} promotional image`}>
+          <div className="relative h-full min-h-[520px] overflow-hidden rounded-2xl border border-[#006cb5]/15 bg-slate-50 shadow-[0_24px_70px_rgba(0,108,181,0.14)]">
+            <Image
+              src={slide.image}
+              alt={`${slide.title} promotional banner`}
+              fill
+              priority={activeSlide === 0}
+              sizes="(max-width: 1024px) 100vw, 52vw"
+              className="object-cover"
+            />
           </div>
-
         </div>
 
       </div>
