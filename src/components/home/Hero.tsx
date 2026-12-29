@@ -10,7 +10,7 @@ import {
 } from "react-icons/fi";
 
 // Replace these image paths whenever you want to update the promotional banners.
-const defaultHeroImage = "/images/hero/professional-website-development.png";
+const defaultHeroImage = "/images/hero/professional-website-development-in-kota.png";
 
 // Keep one object here for a single static banner, or add more objects for an auto-slider.
 const slides = [
