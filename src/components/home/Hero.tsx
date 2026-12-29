@@ -17,9 +17,9 @@ const slides = [
   {
     eyebrow: "Web Solutions",
     title: "Website Development",
-    headline: ["Build Your Website.", "Grow Your Business.", "Get More Customers."],
+    headline: ["Build Your Website.", "Grow Your Business."],
     description:
-      "Get a professional, mobile-friendly and SEO-optimized website that helps your business attract more customers, build trust and grow online. From business websites to eCommerce stores, we deliver powerful digital solutions under one roof.",
+      "Get a professional, responsive and SEO-friendly website for your business. We offer affordable website design, WordPress, Shopify, React and Next.js development services in Kota and across India.",
     tagline: "Build a website that works as hard as your business.",
     icon: FiCode,
     features: ["Custom Website Design & Development", "SEO-Friendly & Mobile Responsive", "Fast Loading & Secure Websites"],
@@ -61,25 +61,25 @@ export default function Hero() {
 
       <div className="absolute -bottom-40 -left-40 h-[450px] w-[450px] rounded-full bg-[#006cb5]/5 blur-3xl" />
 
-      <div className="relative mx-auto grid min-h-[980px] max-w-7xl items-stretch gap-12 px-5 py-20 sm:px-8 lg:min-h-[620px] lg:grid-cols-2 lg:px-6 lg:py-16">
+      <div className="relative mx-auto grid min-h-[980px] max-w-7xl items-stretch gap-12 px-5 py-20 sm:px-8 lg:min-h-[620px] lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)] lg:px-6 lg:py-16">
 
         {/* Left Content */}
-        <div className="flex min-h-[520px] flex-col justify-center lg:min-h-[520px]" aria-live="polite">
+        <div className="flex min-h-[520px] flex-col mt-1 lg:min-h-[560px]" aria-live="polite">
 
-          {/* <p className="mb-5 text-base font-medium text-[#071827]">Everything Your Business Needs to Get Online.</p> */}
+          <h1 className="mb-2 text-base font-bold text-[#071827]">Professional Website Development in Kota, Rajasthan</h1>
 
-          <h1 className="max-w-2xl text-4xl font-bold leading-[1.08] tracking-tight text-[#071827] sm:text-5xl lg:text-6xl">
+          <h2 className="max-w-2xl text-4xl font-bold leading-[1.08] tracking-tight text-[#071827] sm:text-5xl lg:text-[2.35rem]">
             {slide.headline[0]} {" "}
             <span className="text-[#006cb5]">{slide.headline[1]}</span>{" "}
             {slide.headline[2]}
 
-          </h1>
+          </h2>
 
-          <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
-            {slide.description} Backed by hosting experts, your complete online presence stays managed under one roof.
+          <p className="mt-3 max-w-xl text-justify text-base leading-6 text-slate-600 sm:text-sm">
+            {slide.description}
           </p>
 
-          <ul className="mt-6 space-y-3 text-sm text-slate-700 sm:text-base">
+          <ul className="mt-4 space-y-3 text-sm text-slate-700 sm:text-sm">
             {slide.features.map((feature) => (
               <li key={feature} className="flex items-center gap-3">
                 <FiCheckCircle className="shrink-0 text-[#10b981]" />
@@ -114,7 +114,7 @@ export default function Hero() {
           </div>
 
           {/* Trust Points */}
-          <div className="mt-9 grid gap-3 sm:grid-cols-3">
+          {/* <div className="mt-9 grid gap-3 sm:grid-cols-3">
 
             <div className="flex items-center gap-2 text-sm text-slate-600">
               <FiCheckCircle className="text-[#10b981]" />
@@ -131,20 +131,20 @@ export default function Hero() {
               Complete Digital Solutions
             </div>
 
-          </div>
+          </div> */}
 
         </div>
 
         {/* Service Slider */}
-        <div className="relative h-full" aria-label={`${slide.title} promotional image`}>
-          <div className="relative h-full min-h-[520px] overflow-hidden rounded-2xl border border-[#006cb5]/15 bg-slate-50 shadow-[0_24px_70px_rgba(0,108,181,0.14)]">
+        <div className="relative h-auto lg:h-full" aria-label={`${slide.title} promotional image`}>
+          <div className="relative overflow-hidden rounded-2xl border border-[#006cb5]/15 bg-slate-50 shadow-[0_24px_70px_rgba(0,108,181,0.14)]">
             <Image
               src={slide.image}
               alt={`${slide.title} promotional banner`}
-              fill
+              width={1536}
+              height={1024}
               priority={activeSlide === 0}
-              sizes="(max-width: 1024px) 100vw, 52vw"
-              className="object-cover"
+              className="block h-auto w-full"
             />
           </div>
         </div>
