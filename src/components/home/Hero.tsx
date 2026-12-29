@@ -61,10 +61,10 @@ export default function Hero() {
 
       <div className="absolute -bottom-40 -left-40 h-[450px] w-[450px] rounded-full bg-[#006cb5]/5 blur-3xl" />
 
-      <div className="relative mx-auto grid min-h-[980px] max-w-7xl items-stretch gap-12 px-5 py-20 sm:px-8 lg:min-h-[620px] lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)] lg:px-6 lg:py-16">
+      <div className="relative mx-auto grid max-w-7xl items-stretch gap-8 px-5 py-10 sm:px-8 lg:gap-12 lg:min-h-[620px] lg:grid-cols-[minmax(0,0.45fr)_minmax(0,0.55fr)] lg:px-6 lg:py-16">
 
         {/* Left Content */}
-        <div className="flex min-h-[520px] flex-col mt-1 lg:min-h-[560px]" aria-live="polite">
+        <div className="flex flex-col mt-1 lg:min-h-[560px]" aria-live="polite">
 
           <h1 className="mb-2 text-base font-bold text-[#071827]">Professional Website Development in Kota, Rajasthan</h1>
 
